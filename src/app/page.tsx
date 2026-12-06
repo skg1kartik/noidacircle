@@ -304,7 +304,16 @@ export default function HomePage() {
       if (civicError) civicWarning = civicError.message; else setCivicVersion((n) => n + 1);
     }
     await loadPosts();
-    setPublishing(false); setComposer(null); setTab('latest');
+    setPublishing(false);
+setComposer(null);
+setView('home');
+setTab('latest');
+setSector(ALL_NOIDA);
+setCatId('all');
+setSearch('');
+setDrawer(false);
+setMobileSearch(false);
+toTop();
     if (civicWarning) toast(`Posted, but the civic tracker entry failed: ${civicWarning}`, 'error');
     else toast(v.category === 'Civic Issues' ? 'Posted and added to the Civic Tracker as “Reported”.' : 'Your post is live on NoidaCircle.', 'success');
   }
