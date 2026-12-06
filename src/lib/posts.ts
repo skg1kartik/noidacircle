@@ -8,7 +8,7 @@ export function one<T>(value: T | T[] | null | undefined): T | undefined {
   return Array.isArray(value) ? value[0] : (value ?? undefined);
 }
 
-const POST_SELECT = 'id,title,body,category,image_url,is_anonymous,created_at,sectors(name),profiles(username)';
+const POST_SELECT = 'id,title,body,category,image_url,is_anonymous,created_at,sectors(name),profiles!posts_author_id_fkey(username)';
 
 export async function fetchPosts(client: Client): Promise<{ posts: Post[]; error?: string }> {
   const { data, error } = await client.from('posts').select(POST_SELECT).order('created_at', { ascending: false }).limit(50);
