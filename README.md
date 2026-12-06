@@ -99,3 +99,8 @@ npm run build     # production build check
 npm run lint      # lint
 npm run start     # serve the production build
 ```
+
+
+https://noidacircle.vercel.app/
+
+link to the site 
